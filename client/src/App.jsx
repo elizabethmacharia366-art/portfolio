@@ -1,152 +1,56 @@
-import { ArrowDown, Code2, Menu, X } from "lucide-react";
-import { useState } from "react";
+import {useState,useRef} from 'react'
+import {ArrowRight,ArrowDown,Menu,X,Rocket,Salad,CodeXml} from 'lucide-react'
 
-const navigation = ["About", "Skills", "Projects", "Experience", "Education", "Contact"];
-
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  return (
-    <div className="min-h-screen bg-[#F7FCF9] text-[#14251D]">
-      <header className="sticky top-0 z-50 border-b border-[#E2EEE7] bg-white/90 backdrop-blur">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="#home" className="text-2xl font-bold tracking-tight">
-            W<span className="text-[#35B889]">.</span>
-          </a>
-          
-          <div className="hidden items-center gap-7 md:flex">
-            {navigation.map((item) => (
-              <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`}
-                className="text-sm font-medium text-[#718078] transition hover:text-[#35B889]"
-              >
-                {item}
-              </a>
-            ))}
-          </div>
-          
-          <a 
-            href="#contact" 
-            className="hidden rounded-full bg-[#071B14] px-5 py-3 text-sm font-semibold text-white hover:bg-[#35B889] md:block"
-          >
-            Let's Talk
-          </a>
-          
-          <button 
-            onClick={() => setMenuOpen(!menuOpen)} 
-            className="md:hidden" 
-            aria-label="Toggle navigation"
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </nav>
-        
-        {menuOpen && (
-          <div className="flex flex-col gap-5 border-t border-[#E2EEE7] bg-white px-6 py-6 md:hidden">
-            {navigation.map((item) => (
-              <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`} 
-                onClick={() => setMenuOpen(false)}
-              >
-                {item}
-              </a>
-            ))}
-          </div>
-        )}
-      </header>
-      
-      <main>
-        <section id="home" className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:py-36">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#D9F5E8] px-4 py-2 text-sm font-semibold text-[#071B14]">
-              <span className="h-2 w-2 rounded-full bg-[#35B889]" />
-              Computer Science Graduate
-            </span>
-            
-            <h1 className="mt-8 text-6xl font-bold leading-tight tracking-tight md:text-8xl">
-              Hello, I'm <span className="text-[#35B889]">Wairimu.</span>
-            </h1>
-            
-            <p className="mt-7 max-w-xl text-lg leading-8 text-[#718078]">
-              I build thoughtful digital experiences through clean code,
-              creative ideas and modern web technologies.
-            </p>
-            
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a 
-                href="#projects" 
-                className="flex items-center gap-2 rounded-full bg-[#071B14] px-7 py-4 font-semibold text-white hover:bg-[#35B889]"
-              >
-                Explore my work <ArrowDown size={18} />
-              </a>
-              <a 
-                href="#contact" 
-                className="rounded-full border border-[#E2EEE7] px-7 py-4 font-semibold hover:border-[#35B889]"
-              >
-                Get in touch
-              </a>
-            </div>
-            
-            <div className="mt-12 flex gap-5">
-              <a href="#projects" aria-label="GitHub projects" className="text-[#718078] hover:text-[#35B889]">
-                GitHub
-              </a>
-              <a href="#contact" aria-label="LinkedIn contact" className="text-[#718078] hover:text-[#35B889]">
-                LinkedIn
-              </a>
-              <a href="#contact" aria-label="Email contact" className="text-[#718078] hover:text-[#35B889]">
-                Email
-              </a>
-            </div>
-          </div>
-          
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-5 rotate-6 rounded-[3rem] bg-[#D9F5E8]" />
-            <div className="relative flex aspect-square flex-col justify-between overflow-hidden rounded-[3rem] bg-[#071B14] p-9 text-white">
-              <Code2 size={48} className="text-[#35B889]" />
-              <div>
-                <p className="text-sm text-[#D9F5E8]">DESIGN. DEVELOP. CREATE.</p>
-                <p className="mt-3 text-4xl font-bold">Turning ideas into digital experiences.</p>
-              </div>
-              <span className="self-end text-7xl font-bold text-[#35B889]">W.</span>
-            </div>
-          </div>
-        </section>
-        
-        {navigation.slice(0, 5).map((item) => (
-          <section id={item.toLowerCase()} key={item} className="border-t border-[#E2EEE7] px-6 py-24">
-            <div className="mx-auto max-w-7xl">
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#35B889]">
-                Explore
-              </p>
-              <h2 className="text-4xl font-bold">{item}</h2>
-              <p className="mt-4 text-[#718078]">
-                This section is ready for its content and next development milestone.
-              </p>
-            </div>
-          </section>
-        ))}
-        
-        <section id="contact" className="bg-[#071B14] px-6 py-24 text-white">
-          <div className="mx-auto max-w-7xl">
-            <p className="text-sm font-bold uppercase tracking-widest text-[#35B889]">
-              Get in touch
-            </p>
-            <h2 className="mt-4 text-5xl font-bold">Let's build something meaningful.</h2>
-            <p className="mt-5 text-[#D9F5E8]">
-              Have a project or opportunity in mind? Let's connect.
-            </p>
-          </div>
-        </section>
-      </main>
-      
-      <footer className="bg-[#071B14] px-6 pb-8 text-center text-sm text-[#D9F5E8]">
-        © {new Date().getFullYear()} Wairimu. Built with purpose.
-      </footer>
-    </div>
-  );
+const github='https://github.com/elizabethmacharia366-art'
+const projects=[
+ ['Civic Watch','Report local issues and track responses from authorities.','civic-watch-pearl','CIVIC-WATCH'],
+ ['MediTrack','A hospital management demo for patients and staff.','meditrack-blush','meditrack'],
+ ['NutriPath','Track nutrition, plan meals and review weekly trends.','nutri-path-seven','NutriPath']
+]
+const skills=['React','Node.js','JavaScript','PostgreSQL','MySQL','Git','Tailwind CSS','Prisma']
+const details={
+ About:'I’m Wairimu, a Computer Science graduate. I build web applications with React and Node.js, from civic reporting tools to nutrition trackers.',
+ Experience:'My experience includes a professional attachment at YohPal.',
+ Education:'I hold a degree in Computer Science and a Diploma in ICT.',
+ Contact:'Visit my GitHub profile for my public contact information and repositories.'
 }
-
-export default App;
+function App(){
+ const [active,select]=useState('Home')
+ const [open,toggle]=useState(false)
+ const [panel,setPanel]=useState('')
+ const dialog=useRef(null)
+ function go(name){
+  toggle(false)
+  select(name)
+  if(details[name]){
+   setPanel(name)
+   dialog.current.showModal()
+  }else document.getElementById(name).scrollIntoView({block:'nearest'})
+ }
+ const contact=()=>go('Contact')
+ return <div id="Home">
+ <header>
+ <a className="brand" href="#Home" aria-label="Wairimu home" onClick={()=>go('Home')}/>
+ <nav className={open?'open':''}>{['Home','About','Skills','Projects','Experience','Education','Contact'].map(n=><button key={n} aria-current={active===n?'location':undefined} onClick={()=>go(n)}>{n}</button>)}</nav>
+ <button className="pill" onClick={contact}>Let’s Talk <ArrowRight/></button>
+ <button className="mobile" aria-expanded={open} aria-label="Toggle navigation" onClick={()=>toggle(!open)}>{open?<X/>:<Menu/>}</button>
+ </header>
+ <main>
+ <section className="hero">
+ <div className="art" aria-hidden="true"/>
+ <div className="intro"><span className="pill"><CodeXml/>Software Developer</span>
+ <h1>Hi, I’m <em>Wairimu</em><small>Software Developer</small></h1>
+ <p>I build web applications that help people report local issues, manage care and plan healthier meals.</p>
+ <div className="actions"><button className="pill fill" onClick={()=>go('Projects')}>Explore My Work <ArrowDown/></button><button className="pill" onClick={contact}>Contact Me <ArrowRight/></button></div>
+ <a className="profile" href={github}>GitHub ↗</a></div>
+ </section>
+ <div className="grid">
+ <section className="about"><b>About Me</b><h2>Turning Ideas<br/>Into Reality</h2><p>I’m a Computer Science graduate who enjoys making everyday tasks easier with software.</p><button className="pill" onClick={()=>go('About')}>Learn More <ArrowRight/></button></section>
+ <section id="Skills"><b>My Skills</b><h2>Technologies I Work With</h2><div className="skills">{skills.map((s,i)=><div key={s}>{i===2?<strong>JS</strong>:<i style={{'--x':[632,722,822,925,622,720,822,925][i],'--y':i<4?626:716}}/>}{s}</div>)}</div></section>
+ <section id="Projects"><b>My Projects</b><h2>Selected Projects</h2><div className="cards">{projects.map(([name,desc,site,repo],i)=><article key={name}><div className={'photo p'+i}>{i===2&&<Salad/>}</div><h3>{name}</h3><p>{desc}</p><div><a href={'https://'+site+'.vercel.app/'}>View Project ↗</a> <a href={github+'/'+repo}>Code</a></div></article>)}</div></section>
+ </div></main>
+ <footer><span>© {new Date().getFullYear()} Wairimu</span><div className="banner"><Rocket/><div>Let’s Build Something Together<small>Have a project or opportunity in mind?</small></div><button className="pill fill" onClick={contact}>Get In Touch <ArrowRight/></button></div><a href={github}>GitHub ↗</a></footer>
+ <dialog ref={dialog} aria-labelledby="title" onClose={()=>select('Home')}><button aria-label="Close" onClick={()=>dialog.current.close()}><X/></button><h2 id="title">{panel}</h2><p>{details[panel]}</p>{panel==='Contact'&&<a href={github}>Open GitHub profile ↗</a>}</dialog>
+ </div>
+}
+export default App
