@@ -35,7 +35,6 @@ function App(){
  </header>
  <main>
  <section className="hero">
- <div className="art" aria-hidden="true"/>
  <div className="intro"><span className="pill"><CodeXml/>Software Developer</span>
  <h1>Hi, I’m <em>Elizabeth</em><small>Senior Full-Stack Developer</small></h1>
  <p>I build reliable, secure and user-friendly web applications across frontend, backend and database systems.</p>
