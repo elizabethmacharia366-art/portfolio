@@ -1,6 +1,7 @@
 import {useState,useRef} from 'react'
 import {ArrowRight,ArrowDown,Menu,X,Rocket,Salad,CodeXml} from 'lucide-react'
 
+const year=new Date().getFullYear()
 const github='https://github.com/elizabethmacharia366-art'
 const projects=[
  ['Civic Watch','Report local issues and track responses from authorities.','civic-watch-pearl','CIVIC-WATCH'],
@@ -49,7 +50,7 @@ function App(){
  <section id="Skills"><b>My Skills</b><h2>Technologies I Work With</h2><div className="skills">{skills.map((s,i)=><div key={s}>{i===2?<strong>JS</strong>:<i style={{'--x':[632,722,822,925,622,720,822,925][i],'--y':i<4?626:716}}/>}{s}</div>)}</div></section>
  <section id="Projects"><b>My Projects</b><h2>Selected Projects</h2><div className="cards">{projects.map(([name,desc,site,repo],i)=><article key={name}><div className={'photo p'+i}>{i===2&&<Salad/>}</div><h3>{name}</h3><p>{desc}</p><div><a href={'https://'+site+'.vercel.app/'}>View Project ↗</a> <a href={github+'/'+repo}>Code</a></div></article>)}</div></section>
  </div></main>
- <footer><span>© {new Date().getFullYear()} Wairimu</span><div className="banner"><Rocket/><div>Let’s Build Something Together<small>Have a project or opportunity in mind?</small></div><button className="pill fill" onClick={contact}>Get In Touch <ArrowRight/></button></div><a href={github}>GitHub ↗</a></footer>
+ <footer><span>© {year} Wairimu</span><div className="banner"><Rocket/><div>Let’s Build Something Together<small>Have a project or opportunity in mind?</small></div><button className="pill fill" onClick={contact}>Get In Touch <ArrowRight/></button></div><a href={github}>GitHub ↗</a></footer>
  <dialog ref={dialog} aria-labelledby="title" onClose={()=>select('Home')}><button aria-label="Close" onClick={()=>dialog.current.close()}><X/></button><h2 id="title">{panel}</h2><p>{details[panel]}</p>{panel==='Contact'&&<a href={github}>Open GitHub profile ↗</a>}</dialog>
  </div>
 }

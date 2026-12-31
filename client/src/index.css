@@ -94,3 +94,6 @@ h1{font-size:9.8vw;margin:.28em 0}
 .banner>svg{display:none}
 .actions{font-size:clamp(11px,3.4vw,16px)}
 }
+.grid .about{position:relative;isolation:isolate;background:#010507}
+.about:before{content:"";position:absolute;inset:0 0 0 auto;width:39%;max-width:12.4vw;height:16vw;background:var(--img) -21vw -32.5vw/100vw auto;mask-image:linear-gradient(90deg,transparent,black 24%);z-index:-1}
+@media(max-width:1100px){.about:before{max-width:186px;height:240px;background-size:1500px;background-position:-315px -488px}}
